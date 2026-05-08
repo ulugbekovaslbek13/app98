@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Study Planner</title>
+
+<style>
+body{
+  background:#0f172a;
+  color:white;
+  font-family:Arial;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  margin:0;
+}
+
+.container{
+  background:#1e293b;
+  padding:25px;
+  border-radius:15px;
+  width:420px;
+  text-align:center;
+}
+
+input, select{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  margin-top:10px;
+}
+
+button{
+  margin-top:15px;
+  padding:10px 15px;
+  border:none;
+  border-radius:8px;
+  background:#38bdf8;
+  cursor:pointer;
+}
+
+.item{
+  background:#334155;
+  margin-top:10px;
+  padding:10px;
+  border-radius:10px;
+  text-align:left;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🧠 Study Planner</h1>
+
+<input id="task" placeholder="What to study?">
+
+<select id="time">
+  <option>30 min</option>
+  <option>1 hour</option>
+  <option>2 hours</option>
+  <option>3 hours</option>
+</select>
+
+<button onclick="addTask()">➕ Add Plan</button>
+
+<div id="list"></div>
+
+</div>
+
+<script>
+let plans = JSON.parse(localStorage.getItem("plans")) || [];
+
+function save(){
+  localStorage.setItem("plans", JSON.stringify(plans));
+}
+
+function addTask(){
+
+  const task =
+    document.getElementById("task").value;
+
+  const time =
+    document.getElementById("time").value;
+
+  if(!task) return;
+
+  plans.push({task,time});
+
+  save();
+  render();
+
+  document.getElementById("task").value = "";
+}
+
+function remove(i){
+  plans.splice(i,1);
+  save();
+  render();
+}
+
+function render(){
+
+  const list =
+    document.getElementById("list");
+
+  list.innerHTML = "";
+
+  plans.forEach((p,i)=>{
+
+    list.innerHTML += `
+      <div class="item">
+        📚 ${p.task}
+        <br>
+        ⏳ ${p.time}
+        <br><br>
+        <button onclick="remove(${i})">
+          ❌ Done
+        </button>
+      </div>
+    `;
+  });
+}
+
+render();
+</script>
+
+</body>
+</html>
